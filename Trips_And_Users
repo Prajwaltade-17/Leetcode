@@ -1,0 +1,11 @@
+select t.request_at Day,
+        round(count(case when t.status!='completed'  then 1 end)/count(*),2) as "Cancellation Rate" 
+from Trips t
+LEFT JOIN Users u1 
+  on t.client_id=u1.users_id 
+LEFT JOIN Users u2 
+  on t.driver_id=u2.users_id 
+where u1.banned='No' and 
+      u2.banned='No' and 
+      request_at between '2013-10-01' AND '2013-10-03'
+group by t.request_at;
